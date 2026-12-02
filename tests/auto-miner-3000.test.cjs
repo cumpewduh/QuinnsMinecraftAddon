@@ -22,8 +22,11 @@ assert.equal(recipe.key.I.item, "minecraft:iron_block");
 assert.equal(recipe.key.O.item, "minecraft:obsidian");
 assert.equal(recipe.result.item, minerId);
 assert.equal(entity.description.identifier, minerId);
+assert.equal(behaviorManifest.header.name, "Super Duper Autominer3000");
+assert.equal(resourceManifest.header.name, "Super Duper Autominer3000 Resources");
 assert.equal(entity.components["minecraft:inventory"].inventory_size, 30);
 assert.equal(item.components["minecraft:entity_placer"].entity, minerId);
+assert.equal(item.components["minecraft:display_name"].value, "Super Duper Autominer3000");
 assert.ok(fs.existsSync(`${behaviorPack}/${entity.components["minecraft:loot"].table}`));
 assert.equal(clientDescription.identifier, minerId);
 assert.equal(clientDescription.geometry.default, geometry.description.identifier);
@@ -244,7 +247,7 @@ async function main() {
   assert.equal(state.blocks.get("0,1,1"), "minecraft:coal_ore", "full inventory preserves the next ore block");
   assert.equal(state.miner.location.z, 0.5, "full inventory pauses forward progress");
 
-  console.log("PASS: Auto Miner recipe, 30-slot command form, ore-only mining, tunnel navigation, and inventory transfer");
+  console.log("PASS: Super Duper Autominer3000 recipe, 30-slot command form, ore-only mining, tunnel navigation, and inventory transfer");
 }
 
 main().catch(error => {

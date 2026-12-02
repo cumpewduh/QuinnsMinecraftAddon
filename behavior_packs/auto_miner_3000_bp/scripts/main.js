@@ -176,7 +176,7 @@ function mineBlock(dimension, location, inventory) {
 function mineTunnelStep(miner) {
   const inventory = miner.getComponent("minecraft:inventory")?.container;
   if (!inventory) {
-    throw new Error("Auto Miner 3000 has no inventory container.");
+    throw new Error("Super Duper Autominer3000 has no inventory container.");
   }
 
   const mode = navigationModes.get(miner.id);
@@ -258,7 +258,7 @@ async function showInventory(player, miner) {
     }
 
     const form = new ModalFormData()
-      .title("Auto Miner 3000")
+      .title("Super Duper Autominer3000")
       .textField(
         "Tell the miner where to go (x y z, north/south/east/west, or stop)",
         "Example: 100 64 -30",
@@ -287,13 +287,13 @@ async function showInventory(player, miner) {
       player.sendMessage("Enter x y z, north, south, east, west, or stop. Miner route was not changed.");
     } else if (command.type === "stopped") {
       navigationModes.set(miner.id, command);
-      player.sendMessage("Auto Miner 3000 stopped.");
+      player.sendMessage("Super Duper Autominer3000 stopped.");
     } else if (command.type === "direction") {
       navigationModes.set(miner.id, command);
-      player.sendMessage(`Auto Miner 3000 is mining ${commandValue.trim().toLowerCase()}.`);
+      player.sendMessage(`Super Duper Autominer3000 is mining ${commandValue.trim().toLowerCase()}.`);
     } else if (command.type === "destination") {
       navigationModes.set(miner.id, command);
-      player.sendMessage(`Auto Miner 3000 is heading to ${command.target.x} ${command.target.y} ${command.target.z}.`);
+      player.sendMessage(`Super Duper Autominer3000 is heading to ${command.target.x} ${command.target.y} ${command.target.z}.`);
     }
 
     if (selectedSlot === 0) {
@@ -324,8 +324,8 @@ async function showInventory(player, miner) {
     inventory.setItem(slot, undefined);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.warn(`[Auto Miner 3000] Could not show or transfer inventory: ${message}`);
-    player.sendMessage("Auto Miner 3000 could not open or transfer its inventory. Check the content log.");
+    console.warn(`[Super Duper Autominer3000] Could not show or transfer inventory: ${message}`);
+    player.sendMessage("Super Duper Autominer3000 could not open or transfer its inventory. Check the content log.");
   }
 }
 
@@ -347,7 +347,7 @@ system.runInterval(() => {
       } catch (error) {
         if (!warnedMinerIds.has(miner.id)) {
           const message = error instanceof Error ? error.message : String(error);
-          console.warn(`[Auto Miner 3000] Miner ${miner.id} stopped: ${message}`);
+          console.warn(`[Super Duper Autominer3000] Miner ${miner.id} stopped: ${message}`);
           warnedMinerIds.add(miner.id);
         }
       }

@@ -36,7 +36,7 @@
       "minecraft:interact": {
         "interactions": [
           {
-            "interact_text": "Open Auto Miner 3000 inventory",
+            "interact_text": "Open Super Duper Autominer3000 inventory",
             "swing": false
           }
         ]

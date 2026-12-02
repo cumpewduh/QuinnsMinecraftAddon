@@ -44,8 +44,8 @@ $addons = @(
     ResourcePackName = "supermine_3000_rp"
   },
   @{
-    BehaviorDisplayName = "Auto Miner 3000"
-    ResourceDisplayName = "Auto Miner 3000 Resources"
+    BehaviorDisplayName = "Super Duper Autominer3000"
+    ResourceDisplayName = "Super Duper Autominer3000 Resources"
     BehaviorPackName = "auto_miner_3000_bp"
     ResourcePackName = "auto_miner_3000_rp"
   },

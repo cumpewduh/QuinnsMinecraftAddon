@@ -77,9 +77,9 @@ Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.6
 - Run `/function supermine_3000_kit` with cheats enabled to get one immediately.
 - Download **supermine-3000-addon** from GitHub Actions, extract the ZIP, and open `supermine-3000.mcaddon`. Separate BP/RP imports are included.
 
-### Auto Miner 3000 (v1.2.0)
+### Super Duper Autominer3000 (v1.3.0)
 
-Activate **Auto Miner 3000 Resources** and **Auto Miner 3000** in a Bedrock 1.21.60+ world.
+Activate **Super Duper Autominer3000 Resources** and **Super Duper Autominer3000** in a Bedrock 1.21.60+ world.
 
 - Craft it with redstone dust in the top-center slot, an iron block on each side of an iron pickaxe in the middle row, and three obsidian across the bottom row.
 - Place the redstone block miner in its obsidian-colored cart to automatically dig a 3×3 tunnel forward, one block deep per second.
@@ -88,7 +88,7 @@ Activate **Auto Miner 3000 Resources** and **Auto Miner 3000** in a Bedrock 1.21
 - It stops at bedrock, other unbreakable blocks, or containers so it cannot destroy their contents.
 - Tap/interact with the miner to open its inventory screen. Enter `x y z` (or comma-separated coordinates), `north`, `south`, `east`, `west`, or `stop` in the top field to set its route. Choose an inventory slot in the dropdown to transfer that ore stack into your inventory.
 - Run `/function auto_miner_3000_kit` with cheats enabled to get one.
-- Download **auto-miner-3000-addon** from GitHub Actions and open `auto-miner-3000.mcaddon`. Separate BP/RP imports are included.
+- Download **super-duper-autominer3000-addon** from GitHub Actions and open `super-duper-autominer3000.mcaddon`. Separate BP/RP imports are included.
 
 ### Quinn's Redstone Fun (v2.0.1)
 
@@ -279,9 +279,9 @@ This creates:
 - `dist/supermine-3000.mcaddon`
 - `dist/supermine-3000-bp.mcpack`
 - `dist/supermine-3000-rp.mcpack`
-- `dist/auto-miner-3000.mcaddon`
-- `dist/auto-miner-3000-bp.mcpack`
-- `dist/auto-miner-3000-rp.mcpack`
+- `dist/super-duper-autominer3000.mcaddon`
+- `dist/super-duper-autominer3000-bp.mcpack`
+- `dist/super-duper-autominer3000-rp.mcpack`
 - `dist/quinns-redstone-fun.mcaddon`
 - `dist/quinns-redstone-fun-bp.mcpack`
 - `dist/quinns-redstone-fun-rp.mcpack`

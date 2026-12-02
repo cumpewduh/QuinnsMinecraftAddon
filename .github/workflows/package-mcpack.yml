@@ -79,17 +79,17 @@ jobs:
             dist/supermine-3000-rp.mcpack
           if-no-files-found: error
 
-      - name: Upload Auto Miner 3000 artifact
+      - name: Upload Super Duper Autominer3000 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: auto-miner-3000-addon
+          name: super-duper-autominer3000-addon
           path: |
-            dist/auto-miner-3000.mcaddon
-            dist/auto-miner-3000-bp.mcpack
-            dist/auto-miner-3000-rp.mcpack
+            dist/super-duper-autominer3000.mcaddon
+            dist/super-duper-autominer3000-bp.mcpack
+            dist/super-duper-autominer3000-rp.mcpack
           if-no-files-found: error
 
-      - name: Validate Auto Miner 3000
+      - name: Validate Super Duper Autominer3000
         run: node tests/auto-miner-3000.test.cjs
 
       - name: Validate Supermine 3000

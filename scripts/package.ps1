@@ -43,8 +43,8 @@ $addons = @(
     ResourcePackName = "supermine_3000_rp"
   },
   @{
-    PackageName = "auto-miner-3000"
-    StagingName = "auto-miner-3000-addon"
+    PackageName = "super-duper-autominer3000"
+    StagingName = "super-duper-autominer3000-addon"
     BehaviorPackName = "auto_miner_3000_bp"
     ResourcePackName = "auto_miner_3000_rp"
   },
