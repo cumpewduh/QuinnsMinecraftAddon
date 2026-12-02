@@ -85,7 +85,7 @@ function setup(initialBlocks = {}) {
   const blocks = new Map(Object.entries(initialBlocks));
   const minerInventory = new Container(30);
   const playerInventory = new Container(36);
-  const ui = { buttons: [], selection: undefined };
+  const ui = { fields: [], slotOptions: [], formValues: ["", 0], canceled: false };
   const miner = {
     id: "miner-1",
     typeId: minerId,
@@ -94,6 +94,7 @@ function setup(initialBlocks = {}) {
     dimension: undefined,
     getViewDirection: () => ({ x: 0, y: 0, z: 1 }),
     getRotation: () => ({ x: 0, y: 0 }),
+    setRotation(rotation) { this.rotation = rotation; },
     getComponent: id => id === "minecraft:inventory" ? { container: minerInventory } : undefined,
     teleport(location) { this.location = location; },
   };
@@ -119,14 +120,21 @@ function setup(initialBlocks = {}) {
   const callbacks = [];
   let interval;
   const context = vm.createContext({
-    ActionFormData: class {
-      constructor() { this.buttons = []; }
+    ModalFormData: class {
+      constructor() { this.fields = []; }
       title() { return this; }
-      body() { return this; }
-      button(label) { this.buttons.push(label); return this; }
+      textField(label, placeholder, defaultValue) {
+        this.fields.push({ type: "text", label, placeholder, defaultValue });
+        return this;
+      }
+      dropdown(label, options, defaultValueIndex) {
+        this.fields.push({ type: "dropdown", label, options, defaultValueIndex });
+        return this;
+      }
       async show() {
-        ui.buttons = this.buttons;
-        return { canceled: ui.selection === undefined, selection: ui.selection };
+        ui.fields = this.fields;
+        ui.slotOptions = this.fields.find(field => field.type === "dropdown").options;
+        return { canceled: ui.canceled, formValues: ui.formValues };
       }
     },
     ItemStack,
@@ -146,7 +154,10 @@ function setup(initialBlocks = {}) {
 
   return {
     blocks, dimension, miner, minerInventory, player, playerInventory, ui,
-    interact: () => callbacks.forEach(callback => callback({ player, target: miner })),
+    interact: async () => {
+      for (const callback of callbacks) callback({ player, target: miner });
+      await new Promise(resolve => setImmediate(resolve));
+    },
     tick: () => interval(),
   };
 }
@@ -169,17 +180,56 @@ function verifyMiningAndMovement() {
 async function verifyInventoryTransfer() {
   const state = setup({ "0,1,1": "minecraft:coal_ore" });
   state.tick();
-  state.ui.selection = 0;
-  state.interact();
-  await new Promise(resolve => setImmediate(resolve));
-  assert.equal(state.ui.buttons.length, 30, "tap UI shows all 30 inventory slots");
+  state.ui.formValues = ["", 1];
+  await state.interact();
+  assert.equal(state.ui.fields[0].type, "text", "destination chat box appears before inventory selection");
+  assert.match(state.ui.fields[0].label, /x y z/);
+  assert.equal(state.ui.slotOptions.length, 31, "form includes keep-inventory plus all 30 slots");
   assert.equal(state.playerInventory.getItem(0).typeId, "minecraft:coal");
   assert.equal(state.minerInventory.getItem(0), undefined);
+}
+
+async function submitCommand(state, command) {
+  state.ui.formValues = [command, 0];
+  await state.interact();
+}
+
+async function verifyNavigationCommands() {
+  const coordinates = setup();
+  await submitCommand(coordinates, "3 1 0");
+  coordinates.tick();
+  assert.equal(coordinates.miner.location.x, 1.5, "coordinates steer the miner toward the destination");
+  coordinates.tick();
+  coordinates.tick();
+  assert.equal(coordinates.miner.location.x, 3.5, "miner stops at the requested block coordinates");
+  coordinates.tick();
+  assert.equal(coordinates.miner.location.x, 3.5, "reaching a destination does not resume automatic forward mining");
+
+  const direction = setup();
+  await submitCommand(direction, "west");
+  direction.tick();
+  assert.equal(direction.miner.location.x, -0.5, "compass direction steers continuously");
+  await submitCommand(direction, "stop");
+  direction.tick();
+  assert.equal(direction.miner.location.x, -0.5, "stop command holds miner position");
+
+  const invalid = setup();
+  await submitCommand(invalid, "somewhere far away");
+  invalid.tick();
+  assert.equal(invalid.miner.location.z, 1.5, "invalid text leaves the existing automatic route unchanged");
+  assert.ok(invalid.player.messages.some(message => /Enter x y z/.test(message)));
+
+  const vertical = setup({ "0,2,0": "minecraft:stone" });
+  await submitCommand(vertical, "0 3 0");
+  vertical.tick();
+  assert.equal(vertical.miner.location.y, 2, "y coordinates steer vertically");
+  assert.equal(vertical.blocks.get("0,2,0"), "minecraft:air", "vertical routes clear a 3x3 cross-section");
 }
 
 async function main() {
   verifyMiningAndMovement();
   await verifyInventoryTransfer();
+  await verifyNavigationCommands();
 
   const state = setup({ "0,1,1": "minecraft:coal_ore" });
   for (let slot = 0; slot < 30; slot++) {
@@ -189,7 +239,7 @@ async function main() {
   assert.equal(state.blocks.get("0,1,1"), "minecraft:coal_ore", "full inventory preserves the next ore block");
   assert.equal(state.miner.location.z, 0.5, "full inventory pauses forward progress");
 
-  console.log("PASS: Auto Miner recipe, 30-slot inventory, ore-only mining, tunnel progress, and inventory transfer");
+  console.log("PASS: Auto Miner recipe, 30-slot command form, ore-only mining, tunnel navigation, and inventory transfer");
 }
 
 main().catch(error => {

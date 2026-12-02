@@ -22,8 +22,9 @@ assert.ok(
 assert.equal(recipe.result.item, item.description.identifier);
 assert.equal(recipe.key.P.item, "minecraft:netherite_pickaxe");
 assert.ok(kit.includes(`give @s ${item.description.identifier} 1`));
-assert.equal(behaviorManifest.dependencies[0].uuid, resourceManifest.header.uuid);
-assert.deepEqual(behaviorManifest.dependencies[0].version, resourceManifest.header.version);
+const resourceDependency = behaviorManifest.dependencies.find(dependency => dependency.uuid);
+assert.equal(resourceDependency.uuid, resourceManifest.header.uuid);
+assert.deepEqual(resourceDependency.version, resourceManifest.header.version);
 const textureKey = components["minecraft:icon"].textures.default;
 const texturePath = atlas.texture_data[textureKey].textures;
 assert.ok(fs.existsSync(path.join(resourcePack, `${texturePath}.png`)), "item icon texture exists");

@@ -4,6 +4,9 @@
   "texture_data": {
     "supermine_3000_pickaxe": {
       "textures": "textures/items/supermine_3000_pickaxe"
+    },
+    "supermine_3000_big_iron_pickaxe": {
+      "textures": "textures/items/supermine_3000_big_iron_pickaxe"
     }
   }
 }

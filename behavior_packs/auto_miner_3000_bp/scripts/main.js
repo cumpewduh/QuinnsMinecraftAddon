@@ -1,10 +1,17 @@
 import { ItemStack, system, world } from "@minecraft/server";
-import { ActionFormData } from "@minecraft/server-ui";
+import { ModalFormData } from "@minecraft/server-ui";
 
 const MINER_ID = "auto_miner_3000:auto_miner";
 const MINING_INTERVAL_TICKS = 20;
 const DIMENSION_IDS = ["overworld", "nether", "the_end"];
 const warnedMinerIds = new Set();
+const navigationModes = new Map();
+const CARDINAL_DIRECTIONS = new Map([
+  ["north", { x: 0, y: 0, z: -1 }],
+  ["south", { x: 0, y: 0, z: 1 }],
+  ["east", { x: 1, y: 0, z: 0 }],
+  ["west", { x: -1, y: 0, z: 0 }],
+]);
 const UNBREAKABLE_BLOCKS = new Set([
   "minecraft:bedrock",
   "minecraft:barrier",
@@ -73,10 +80,67 @@ function canStoreItem(container, item) {
 function getForwardDirection(miner) {
   const direction = miner.getViewDirection();
   if (Math.abs(direction.x) > Math.abs(direction.z)) {
-    return { x: Math.sign(direction.x), z: 0 };
+    return { x: Math.sign(direction.x), y: 0, z: 0 };
   }
 
-  return { x: 0, z: Math.sign(direction.z) || 1 };
+  return { x: 0, y: 0, z: Math.sign(direction.z) || 1 };
+}
+
+function getNavigationDirection(miner, mode) {
+  if (mode?.type === "direction") {
+    return mode.direction;
+  }
+  if (mode?.type !== "destination") {
+    return getForwardDirection(miner);
+  }
+
+  const delta = {
+    x: mode.target.x - Math.floor(miner.location.x),
+    y: mode.target.y - Math.floor(miner.location.y),
+    z: mode.target.z - Math.floor(miner.location.z),
+  };
+  if (delta.x === 0 && delta.y === 0 && delta.z === 0) {
+    navigationModes.set(miner.id, { type: "stopped" });
+    return undefined;
+  }
+
+  const axis = ["x", "y", "z"].reduce((largest, current) =>
+    Math.abs(delta[current]) > Math.abs(delta[largest]) ? current : largest,
+  "x");
+  return { x: 0, y: 0, z: 0, [axis]: Math.sign(delta[axis]) };
+}
+
+function parseNavigationCommand(value) {
+  const command = value.trim().toLowerCase();
+  if (!command) {
+    return { type: "unchanged" };
+  }
+  if (command === "stop") {
+    return { type: "stopped" };
+  }
+  if (CARDINAL_DIRECTIONS.has(command)) {
+    return { type: "direction", direction: CARDINAL_DIRECTIONS.get(command) };
+  }
+
+  const coordinates = command.match(/^(-?\d+)[,\s]+(-?\d+)[,\s]+(-?\d+)$/);
+  if (!coordinates) {
+    return undefined;
+  }
+
+  const [x, y, z] = coordinates.slice(1).map(Number);
+  if (Math.abs(x) > 29999984 || Math.abs(y) > 2048 || Math.abs(z) > 29999984) {
+    return undefined;
+  }
+
+  return { type: "destination", target: { x, y, z } };
+}
+
+function orientMiner(miner, direction) {
+  const horizontalDistance = Math.sqrt(direction.x ** 2 + direction.z ** 2);
+  miner.setRotation({
+    x: -Math.atan2(direction.y, horizontalDistance) * 180 / Math.PI,
+    y: Math.atan2(-direction.x, direction.z) * 180 / Math.PI,
+  });
 }
 
 function mineBlock(dimension, location, inventory) {
@@ -115,36 +179,64 @@ function mineTunnelStep(miner) {
     throw new Error("Auto Miner 3000 has no inventory container.");
   }
 
-  const forward = getForwardDirection(miner);
-  const side = { x: -forward.z, z: forward.x };
+  const mode = navigationModes.get(miner.id);
+  if (mode?.type === "stopped") {
+    return false;
+  }
+
+  const forward = getNavigationDirection(miner, mode);
+  if (!forward) {
+    return false;
+  }
   const base = {
     x: Math.floor(miner.location.x),
     y: Math.floor(miner.location.y),
     z: Math.floor(miner.location.z),
   };
 
-  for (let height = 0; height < 3; height++) {
-    for (let width = -1; width <= 1; width++) {
-      const location = {
-        x: base.x + forward.x + side.x * width,
-        y: base.y + height,
-        z: base.z + forward.z + side.z * width,
-      };
+  if (forward.y !== 0) {
+    for (let offsetX = -1; offsetX <= 1; offsetX++) {
+      for (let offsetZ = -1; offsetZ <= 1; offsetZ++) {
+        const location = {
+          x: base.x + offsetX,
+          y: base.y + forward.y,
+          z: base.z + offsetZ,
+        };
+        if (!mineBlock(miner.dimension, location, inventory)) {
+          return false;
+        }
+      }
+    }
+  } else {
+    for (let height = 0; height < 3; height++) {
+      for (let width = -1; width <= 1; width++) {
+        const location = forward.x !== 0
+          ? {
+            x: base.x + forward.x,
+            y: base.y + height,
+            z: base.z + width,
+          }
+          : {
+            x: base.x + width,
+            y: base.y + height,
+            z: base.z + forward.z,
+          };
 
-      if (!mineBlock(miner.dimension, location, inventory)) {
-        return false;
+        if (!mineBlock(miner.dimension, location, inventory)) {
+          return false;
+        }
       }
     }
   }
 
-  const rotation = miner.getRotation();
+  orientMiner(miner, forward);
   miner.teleport(
     {
       x: base.x + forward.x + 0.5,
-      y: miner.location.y,
+      y: forward.y === 0 ? miner.location.y : base.y + forward.y,
       z: base.z + forward.z + 0.5,
     },
-    { rotation },
+    { rotation: miner.getRotation() },
   );
   return true;
 }
@@ -165,21 +257,53 @@ async function showInventory(player, miner) {
       throw new Error("The miner's inventory is unavailable.");
     }
 
-    const form = new ActionFormData()
+    const form = new ModalFormData()
       .title("Auto Miner 3000")
-      .body("Tap a filled slot to take its ore stack. Mining pauses if an ore will not fit.");
+      .textField(
+        "Tell the miner where to go (x y z, north/south/east/west, or stop)",
+        "Example: 100 64 -30",
+        "",
+      );
 
+    const slots = ["Keep all inventory"];
     for (let slot = 0; slot < inventory.size; slot++) {
       const number = String(slot + 1).padStart(2, "0");
-      form.button(`${number}: ${itemLabel(inventory.getItem(slot))}`);
+      slots.push(`${number}: ${itemLabel(inventory.getItem(slot))}`);
     }
+    form.dropdown("Take an inventory slot", slots, 0);
 
     const response = await form.show(player);
-    if (response.canceled || response.selection === undefined) {
+    if (response.canceled || !response.formValues) {
       return;
     }
 
-    const slot = response.selection;
+    const [commandValue, selectedSlot] = response.formValues;
+    if (typeof commandValue !== "string" || typeof selectedSlot !== "number") {
+      throw new Error("The inventory form returned invalid values.");
+    }
+
+    const command = parseNavigationCommand(commandValue);
+    if (!command) {
+      player.sendMessage("Enter x y z, north, south, east, west, or stop. Miner route was not changed.");
+    } else if (command.type === "stopped") {
+      navigationModes.set(miner.id, command);
+      player.sendMessage("Auto Miner 3000 stopped.");
+    } else if (command.type === "direction") {
+      navigationModes.set(miner.id, command);
+      player.sendMessage(`Auto Miner 3000 is mining ${commandValue.trim().toLowerCase()}.`);
+    } else if (command.type === "destination") {
+      navigationModes.set(miner.id, command);
+      player.sendMessage(`Auto Miner 3000 is heading to ${command.target.x} ${command.target.y} ${command.target.z}.`);
+    }
+
+    if (selectedSlot === 0) {
+      return;
+    }
+
+    const slot = selectedSlot - 1;
+    if (slot < 0 || slot >= inventory.size) {
+      throw new Error("The inventory form selected an invalid slot.");
+    }
     const item = inventory.getItem(slot);
     if (!item) {
       return;

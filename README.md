@@ -66,16 +66,17 @@ A standalone behavior/resource pack that adds shaped crafting recipes for:
 - Trident: three quartz across the top row, blue dye in the center, and a stick in the bottom-center slot.
 - Elytra: redstone dust in the center and sand in the bottom-center slot.
 
-### Supermine 3000 (v2.0.0)
+### Supermine 3000 (v2.1.0)
 
 Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.60+ world.
 
 - Craft the Supermine 3000 with a netherite pickaxe in the center, diamonds in the surrounding top and middle slots, and a stick below.
 - Its pickaxe tool breaks stone and pickaxe-diggable blocks much faster than a vanilla pickaxe, has 4096 durability, and supports pickaxe enchantments.
+- Craft a **Big Iron Pickaxe** with any three iron pickaxes in a crafting table. Each block you break with it clears a 9×9 plane aligned to the face you mined, using ordinary iron-pickaxe mineable blocks and loot.
 - Run `/function supermine_3000_kit` with cheats enabled to get one immediately.
 - Download **supermine-3000-addon** from GitHub Actions, extract the ZIP, and open `supermine-3000.mcaddon`. Separate BP/RP imports are included.
 
-### Auto Miner 3000 (v1.0.0)
+### Auto Miner 3000 (v1.1.0)
 
 Activate **Auto Miner 3000 Resources** and **Auto Miner 3000** in a Bedrock 1.21.60+ world.
 
@@ -83,7 +84,8 @@ Activate **Auto Miner 3000 Resources** and **Auto Miner 3000** in a Bedrock 1.21
 - Place the redstone block miner in its obsidian-colored cart to automatically dig a 3×3 tunnel forward, one block deep per second.
 - It stores drops from vanilla ore blocks in its 30-slot inventory. It discards non-ore drops and pauses when an ore stack will not fit.
 - It stops at bedrock, other unbreakable blocks, or containers so it cannot destroy their contents.
-- Tap/interact with the miner to see its 30 slots; tap an occupied slot to transfer that stack into your inventory. Run `/function auto_miner_3000_kit` with cheats enabled to get one.
+- Tap/interact with the miner to open its inventory screen. Enter `x y z` (or comma-separated coordinates), `north`, `south`, `east`, `west`, or `stop` in the top field to set its route. Choose an inventory slot in the dropdown to transfer that ore stack into your inventory.
+- Run `/function auto_miner_3000_kit` with cheats enabled to get one.
 - Download **auto-miner-3000-addon** from GitHub Actions and open `auto-miner-3000.mcaddon`. Separate BP/RP imports are included.
 
 ### Quinn's Redstone Fun (v2.0.1)

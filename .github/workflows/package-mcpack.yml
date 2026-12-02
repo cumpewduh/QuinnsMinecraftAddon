@@ -93,7 +93,9 @@ jobs:
         run: node tests/auto-miner-3000.test.cjs
 
       - name: Validate Supermine 3000
-        run: node tests/supermine-3000.test.cjs
+        run: |
+          node tests/supermine-3000.test.cjs
+          node tests/supermine-area-mining.test.cjs
 
       - name: Validate Redstone Fun
         run: |
