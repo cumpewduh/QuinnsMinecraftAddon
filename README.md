@@ -66,15 +66,25 @@ A standalone behavior/resource pack that adds shaped crafting recipes for:
 - Trident: three quartz across the top row, blue dye in the center, and a stick in the bottom-center slot.
 - Elytra: redstone dust in the center and sand in the bottom-center slot.
 
-### Quinn's Mine Some Dirt (v1.0.0)
+### Supermine 3000 (v2.0.0)
 
-Activate **Quinn's Mine Some Dirt Resources** and **Quinn's Mine Some Dirt** in a Bedrock 1.21.60+ world. No experimental features are required.
+Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.60+ world.
 
-- Break dirt, grass blocks, coarse dirt, or rooted dirt by hand or with any tool to get one bonus prize at the broken block, alongside normal dirt drops. Works in Survival and Creative, including placed dirt and Silk Touch.
-- 80% of prizes draw from all vanilla item types that the installed game can create as item stacks: blocks, weapons, food, spawn eggs, rare treasure, and more. Air and non-item entities cannot be dropped. Enchantable prizes have a 50% chance of a compatible random enchantment.
-- 10% of prizes are random drinking, splash, or lingering potions (including extended/strong effects); 10% are enchanted tools, weapons, armor, or books, with treasure enchantments allowed.
-- Run `/function mine_some_dirt_kit` with cheats enabled for 64 dirt and a shovel. Mining itself does not require cheats. Explosions and command-based block removal do not trigger the player mining bonus.
-- Download **quinns-mine-some-dirt-addon-v1** from GitHub Actions, extract the ZIP, and open `quinns-mine-some-dirt.mcaddon`. Separate BP/RP imports are included. Both manifests start at version `1.0.0` with unique UUIDs.
+- Craft the Supermine 3000 with a netherite pickaxe in the center, diamonds in the surrounding top and middle slots, and a stick below.
+- Its pickaxe tool breaks stone and pickaxe-diggable blocks much faster than a vanilla pickaxe, has 4096 durability, and supports pickaxe enchantments.
+- Run `/function supermine_3000_kit` with cheats enabled to get one immediately.
+- Download **supermine-3000-addon** from GitHub Actions, extract the ZIP, and open `supermine-3000.mcaddon`. Separate BP/RP imports are included.
+
+### Auto Miner 3000 (v1.0.0)
+
+Activate **Auto Miner 3000 Resources** and **Auto Miner 3000** in a Bedrock 1.21.60+ world.
+
+- Craft it with redstone dust in the top-center slot, an iron block on each side of an iron pickaxe in the middle row, and three obsidian across the bottom row.
+- Place the redstone block miner in its obsidian-colored cart to automatically dig a 3×3 tunnel forward, one block deep per second.
+- It stores drops from vanilla ore blocks in its 30-slot inventory. It discards non-ore drops and pauses when an ore stack will not fit.
+- It stops at bedrock, other unbreakable blocks, or containers so it cannot destroy their contents.
+- Tap/interact with the miner to see its 30 slots; tap an occupied slot to transfer that stack into your inventory. Run `/function auto_miner_3000_kit` with cheats enabled to get one.
+- Download **auto-miner-3000-addon** from GitHub Actions and open `auto-miner-3000.mcaddon`. Separate BP/RP imports are included.
 
 ### Quinn's Redstone Fun (v2.0.1)
 
@@ -262,9 +272,12 @@ This creates:
 - `dist/quinns-craftable-gear.mcaddon`
 - `dist/quinns-craftable-gear-bp.mcpack`
 - `dist/quinns-craftable-gear-rp.mcpack`
-- `dist/quinns-mine-some-dirt.mcaddon`
-- `dist/quinns-mine-some-dirt-bp.mcpack`
-- `dist/quinns-mine-some-dirt-rp.mcpack`
+- `dist/supermine-3000.mcaddon`
+- `dist/supermine-3000-bp.mcpack`
+- `dist/supermine-3000-rp.mcpack`
+- `dist/auto-miner-3000.mcaddon`
+- `dist/auto-miner-3000-bp.mcpack`
+- `dist/auto-miner-3000-rp.mcpack`
 - `dist/quinns-redstone-fun.mcaddon`
 - `dist/quinns-redstone-fun-bp.mcpack`
 - `dist/quinns-redstone-fun-rp.mcpack`

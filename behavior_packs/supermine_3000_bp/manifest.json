@@ -1,0 +1,32 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Supermine 3000",
+    "description": "Craft the Supermine 3000 pickaxe to mine stone and ores at super speed.",
+    "uuid": "5201bce8-b3be-4c9a-af23-63fa4057403a",
+    "version": [2, 0, 0],
+    "min_engine_version": [
+      1,
+      21,
+      60
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "33f02a93-1abb-43c8-aa29-8e94a248059b",
+      "version": [2, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "d05d835f-83e7-48a0-81b2-a026fd22b935",
+      "version": [2, 0, 0]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Quinn"
+    ]
+  }
+}

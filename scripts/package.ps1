@@ -37,10 +37,16 @@ $addons = @(
     ResourcePackName = "quinns_craftable_gear_rp"
   },
   @{
-    PackageName = "quinns-mine-some-dirt"
-    StagingName = "quinns-mine-some-dirt-addon"
-    BehaviorPackName = "quinns_mine_some_dirt_bp"
-    ResourcePackName = "quinns_mine_some_dirt_rp"
+    PackageName = "supermine-3000"
+    StagingName = "supermine-3000-addon"
+    BehaviorPackName = "supermine_3000_bp"
+    ResourcePackName = "supermine_3000_rp"
+  },
+  @{
+    PackageName = "auto-miner-3000"
+    StagingName = "auto-miner-3000-addon"
+    BehaviorPackName = "auto_miner_3000_bp"
+    ResourcePackName = "auto_miner_3000_rp"
   },
   @{
     PackageName = "quinns-redstone-fun"

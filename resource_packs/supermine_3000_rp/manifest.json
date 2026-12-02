@@ -1,14 +1,10 @@
 {
   "format_version": 2,
   "header": {
-    "name": "Quinn's Mine Some Dirt Resources",
-    "description": "Break dirt for random Minecraft items, potions, and enchanted treasure.",
+    "name": "Supermine 3000 Resources",
+    "description": "Textures for the Supermine 3000 pickaxe.",
     "uuid": "d05d835f-83e7-48a0-81b2-a026fd22b935",
-    "version": [
-      1,
-      0,
-      0
-    ],
+    "version": [2, 0, 0],
     "min_engine_version": [
       1,
       21,
@@ -19,11 +15,7 @@
     {
       "type": "resources",
       "uuid": "da65adbc-9ee6-418c-be8a-ef7cf8e3d6b4",
-      "version": [
-        1,
-        0,
-        0
-      ]
+      "version": [2, 0, 0]
     }
   ],
   "metadata": {
