@@ -4,21 +4,21 @@
     "name": "Auto Miner 3000",
     "description": "A redstone-powered mining robot with a 30-slot ore inventory.",
     "uuid": "e93f40d3-34ca-4465-b02f-6e84c9aa8fe2",
-    "version": [1, 1, 0],
+    "version": [1, 2, 0],
     "min_engine_version": [1, 21, 60]
   },
   "modules": [
     {
       "type": "data",
       "uuid": "193765e8-94c2-46ae-b42f-96da2619a579",
-      "version": [1, 1, 0]
+      "version": [1, 2, 0]
     },
     {
       "type": "script",
       "language": "javascript",
       "entry": "scripts/main.js",
       "uuid": "48441456-84d0-4397-bd72-fbba3b3236ce",
-      "version": [1, 1, 0]
+      "version": [1, 2, 0]
     }
   ],
   "dependencies": [
@@ -32,7 +32,7 @@
     },
     {
       "uuid": "63872026-56ee-42e6-a86d-a700159b9074",
-      "version": [1, 1, 0]
+      "version": [1, 2, 0]
     }
   ],
   "metadata": {

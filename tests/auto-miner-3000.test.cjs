@@ -42,7 +42,12 @@ assert.equal(
   resourceManifest.header.uuid,
 );
 assert.ok(behaviorManifest.dependencies.some(dependency => dependency.module_name === "@minecraft/server-ui"));
-assert.ok(fs.existsSync(`${resourcePack}/${itemAtlas.texture_data.auto_miner_3000.textures}.png`));
+const minerIconPath = `${resourcePack}/${itemAtlas.texture_data.auto_miner_3000.textures}.png`;
+assert.ok(fs.existsSync(minerIconPath), "miner icon image exists");
+const minerIcon = fs.readFileSync(minerIconPath);
+assert.equal(minerIcon.toString("hex", 0, 8), "89504e470d0a1a0a", "miner icon is a PNG image");
+assert.ok(minerIcon.readUInt32BE(16) >= 32 && minerIcon.readUInt32BE(20) >= 32, "miner icon is detailed enough to read clearly in inventory");
+assert.ok(minerIcon.length > 500, "miner icon contains a detailed illustration");
 
 class ItemStack {
   constructor(typeId, amount = 1) {
