@@ -96,6 +96,7 @@ jobs:
         run: |
           node tests/supermine-3000.test.cjs
           node tests/supermine-area-mining.test.cjs
+          node tests/supermine-mob-mimic.test.cjs
 
       - name: Validate Redstone Fun
         run: |

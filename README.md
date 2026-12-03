@@ -66,7 +66,7 @@ A standalone behavior/resource pack that adds shaped crafting recipes for:
 - Trident: three quartz across the top row, blue dye in the center, and a stick in the bottom-center slot.
 - Elytra: redstone dust in the center and sand in the bottom-center slot.
 
-### Supermine 3000 (v2.2.0)
+### Supermine 3000 (v2.4.2)
 
 Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.60+ world.
 
@@ -74,7 +74,11 @@ Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.6
 - Its pickaxe tool breaks stone and pickaxe-diggable blocks much faster than a vanilla pickaxe, has 4096 durability, and supports pickaxe enchantments.
 - Craft a **Big Iron Pickaxe** with any three iron pickaxes in a crafting table. Each block you break with it clears a 9×9 plane aligned to the face you mined, using ordinary iron-pickaxe mineable blocks and loot.
 - Both custom pickaxes have illustrated inventory icons: a gold-and-cyan Supermine and a large iron Big Iron Pickaxe.
-- Run `/function supermine_3000_kit` with cheats enabled to get one immediately.
+- Craft the **Obsidian Spear** by stacking two obsidian above one stick. It deals 999 bonus damage (1,000 total with normal player base attack damage) and has no durability component, so it never wears out.
+- The Obsidian Spear has its own inventory icon and a 3D obsidian model when held.
+- Spear hits apply ten harmful status effects to mobs for 30 seconds; players are not affected by the effect script.
+- Run `/function supermine_3000_kit` with cheats enabled to get the Supermine pickaxe and Obsidian Spear.
+- Run `/function summon_mob_mimic` with cheats enabled to summon the 100,000-HP Mob Mimic. Its visible mash-up has creeper, skeleton, zombie, and wither heads, spider legs, Warden horns, Blaze rods, and cycles through melee, arrows, terrain-safe explosions, teleporting, fireballs, and a sonic attack.
 - Download **supermine-3000-addon** from GitHub Actions, extract the ZIP, and open `supermine-3000.mcaddon`. Separate BP/RP imports are included.
 
 ### Super Duper Autominer3000 (v1.3.0)

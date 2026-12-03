@@ -56,11 +56,14 @@ function setup(blocks) {
   };
   const context = vm.createContext({
     console: { warn() {} },
-    system: { run: callback => jobs.push(callback) },
+    system: { run: callback => jobs.push(callback), runInterval() {} },
     world: {
       afterEvents: {
         playerBreakBlock: {
           subscribe: callback => callbacks.push(callback),
+        },
+        entityHitEntity: {
+          subscribe() {},
         },
       },
     },
