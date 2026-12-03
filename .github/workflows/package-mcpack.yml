@@ -69,14 +69,14 @@ jobs:
             dist/quinns-craftable-gear-rp.mcpack
           if-no-files-found: error
 
-      - name: Upload Supermine 3000 artifact
+      - name: Upload A-Super Frenzy Miner 3000 artifact
         uses: actions/upload-artifact@v4
         with:
-          name: supermine-3000-addon
+          name: a-super-frenzy-miner-3000-addon
           path: |
-            dist/supermine-3000.mcaddon
-            dist/supermine-3000-bp.mcpack
-            dist/supermine-3000-rp.mcpack
+            dist/a-super-frenzy-miner-3000.mcaddon
+            dist/a-super-frenzy-miner-3000-bp.mcpack
+            dist/a-super-frenzy-miner-3000-rp.mcpack
           if-no-files-found: error
 
       - name: Upload Super Duper Autominer3000 artifact
@@ -92,7 +92,7 @@ jobs:
       - name: Validate Super Duper Autominer3000
         run: node tests/auto-miner-3000.test.cjs
 
-      - name: Validate Supermine 3000
+      - name: Validate A-Super Frenzy Miner 3000
         run: |
           node tests/supermine-3000.test.cjs
           node tests/supermine-area-mining.test.cjs

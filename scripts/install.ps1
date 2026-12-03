@@ -38,8 +38,8 @@ $addons = @(
     ResourceDisplayName = "Quinn's Craftable Gear Add-On Resources"
   },
   @{
-    BehaviorDisplayName = "Supermine 3000"
-    ResourceDisplayName = "Supermine 3000 Resources"
+    BehaviorDisplayName = "A-Super Frenzy Miner 3000"
+    ResourceDisplayName = "A-Super Frenzy Miner 3000 Resources"
     BehaviorPackName = "supermine_3000_bp"
     ResourcePackName = "supermine_3000_rp"
   },

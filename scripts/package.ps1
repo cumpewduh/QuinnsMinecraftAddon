@@ -37,8 +37,8 @@ $addons = @(
     ResourcePackName = "quinns_craftable_gear_rp"
   },
   @{
-    PackageName = "supermine-3000"
-    StagingName = "supermine-3000-addon"
+    PackageName = "a-super-frenzy-miner-3000"
+    StagingName = "a-super-frenzy-miner-3000-addon"
     BehaviorPackName = "supermine_3000_bp"
     ResourcePackName = "supermine_3000_rp"
   },

@@ -66,9 +66,9 @@ A standalone behavior/resource pack that adds shaped crafting recipes for:
 - Trident: three quartz across the top row, blue dye in the center, and a stick in the bottom-center slot.
 - Elytra: redstone dust in the center and sand in the bottom-center slot.
 
-### Supermine 3000 (v2.4.2)
+### A-Super Frenzy Miner 3000 (v2.4.3)
 
-Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.60+ world.
+Activate **A-Super Frenzy Miner 3000 Resources** and **A-Super Frenzy Miner 3000** in a Bedrock 1.21.60+ world.
 
 - Craft the Supermine 3000 with a netherite pickaxe in the center, diamonds in the surrounding top and middle slots, and a stick below.
 - Its pickaxe tool breaks stone and pickaxe-diggable blocks much faster than a vanilla pickaxe, has 4096 durability, and supports pickaxe enchantments.
@@ -79,7 +79,7 @@ Activate **Supermine 3000 Resources** and **Supermine 3000** in a Bedrock 1.21.6
 - Spear hits apply ten harmful status effects to mobs for 30 seconds; players are not affected by the effect script.
 - Run `/function supermine_3000_kit` with cheats enabled to get the Supermine pickaxe and Obsidian Spear.
 - Run `/function summon_mob_mimic` with cheats enabled to summon the 100,000-HP Mob Mimic. Its visible mash-up has creeper, skeleton, zombie, and wither heads, spider legs, Warden horns, Blaze rods, and cycles through melee, arrows, terrain-safe explosions, teleporting, fireballs, and a sonic attack.
-- Download **supermine-3000-addon** from GitHub Actions, extract the ZIP, and open `supermine-3000.mcaddon`. Separate BP/RP imports are included.
+- Download **a-super-frenzy-miner-3000-addon** from GitHub Actions, extract the ZIP, and open `a-super-frenzy-miner-3000.mcaddon`. Separate BP/RP imports are included.
 
 ### Super Duper Autominer3000 (v1.3.0)
 
@@ -280,9 +280,9 @@ This creates:
 - `dist/quinns-craftable-gear.mcaddon`
 - `dist/quinns-craftable-gear-bp.mcpack`
 - `dist/quinns-craftable-gear-rp.mcpack`
-- `dist/supermine-3000.mcaddon`
-- `dist/supermine-3000-bp.mcpack`
-- `dist/supermine-3000-rp.mcpack`
+- `dist/a-super-frenzy-miner-3000.mcaddon`
+- `dist/a-super-frenzy-miner-3000-bp.mcpack`
+- `dist/a-super-frenzy-miner-3000-rp.mcpack`
 - `dist/super-duper-autominer3000.mcaddon`
 - `dist/super-duper-autominer3000-bp.mcpack`
 - `dist/super-duper-autominer3000-rp.mcpack`
