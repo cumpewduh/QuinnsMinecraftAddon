@@ -26,6 +26,26 @@ const LUNGE_COOLDOWN_TICKS = 40;
 const LUNGE_HORIZONTAL_IMPULSE = 2.8;
 const LUNGE_VERTICAL_IMPULSE = 1.1;
 
+function lungePlayer(player) {
+  const now = system.currentTick;
+  if ((lungeReadyAt.get(player.id) ?? 0) > now) {
+    return;
+  }
+
+  const view = player.getViewDirection();
+  const horizontalLength = Math.sqrt(view.x ** 2 + view.z ** 2);
+  if (horizontalLength === 0) {
+    return;
+  }
+
+  player.applyImpulse({
+    x: view.x / horizontalLength * LUNGE_HORIZONTAL_IMPULSE,
+    y: LUNGE_VERTICAL_IMPULSE,
+    z: view.z / horizontalLength * LUNGE_HORIZONTAL_IMPULSE,
+  });
+  lungeReadyAt.set(player.id, now + LUNGE_COOLDOWN_TICKS);
+}
+
 function getPlaneAxes(viewDirection) {
   const absolute = {
     x: Math.abs(viewDirection.x),
@@ -122,7 +142,7 @@ world.afterEvents.playerBreakBlock.subscribe(event => {
 world.afterEvents.entityHitEntity.subscribe(event => {
   const attacker = event.damagingEntity;
   const target = event.hitEntity;
-  if (attacker.typeId !== "minecraft:player" || target.typeId === "minecraft:player") {
+  if (attacker.typeId !== "minecraft:player") {
     return;
   }
 
@@ -131,6 +151,18 @@ world.afterEvents.entityHitEntity.subscribe(event => {
     return;
   }
   if (!target.getComponent("minecraft:health")) {
+    return;
+  }
+
+  try {
+    target.applyDamage(1000);
+    lungePlayer(attacker);
+  } catch (error) {
+    console.warn(`[A-Super Frenzy Miner 3000] Obsidian Spear hit failed: ${error}`);
+    attacker.sendMessage("The Obsidian Spear hit effect failed. Check the content log.");
+  }
+
+  if (target.typeId === "minecraft:player") {
     return;
   }
 
@@ -155,24 +187,8 @@ world.afterEvents.itemUse.subscribe(event => {
     return;
   }
 
-  const now = system.currentTick;
-  if ((lungeReadyAt.get(player.id) ?? 0) > now) {
-    return;
-  }
-
-  const view = player.getViewDirection();
-  const horizontalLength = Math.sqrt(view.x ** 2 + view.z ** 2);
-  if (horizontalLength === 0) {
-    return;
-  }
-
   try {
-    player.applyImpulse({
-      x: view.x / horizontalLength * LUNGE_HORIZONTAL_IMPULSE,
-      y: LUNGE_VERTICAL_IMPULSE,
-      z: view.z / horizontalLength * LUNGE_HORIZONTAL_IMPULSE,
-    });
-    lungeReadyAt.set(player.id, now + LUNGE_COOLDOWN_TICKS);
+    lungePlayer(player);
   } catch (error) {
     console.warn(`[A-Super Frenzy Miner 3000] Obsidian Spear lunge failed: ${error}`);
     player.sendMessage("The Obsidian Spear lunge failed. Check the content log.");

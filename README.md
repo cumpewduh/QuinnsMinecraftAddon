@@ -66,7 +66,7 @@ A standalone behavior/resource pack that adds shaped crafting recipes for:
 - Trident: three quartz across the top row, blue dye in the center, and a stick in the bottom-center slot.
 - Elytra: redstone dust in the center and sand in the bottom-center slot.
 
-### A-Super Frenzy Miner 3000 (v2.5.4)
+### A-Super Frenzy Miner 3000 (v2.5.5)
 
 Activate **A-Super Frenzy Miner 3000 Resources** and **A-Super Frenzy Miner 3000** in a Bedrock 1.21.60+ world.
 
@@ -74,7 +74,7 @@ Activate **A-Super Frenzy Miner 3000 Resources** and **A-Super Frenzy Miner 3000
 - Its pickaxe tool breaks stone and pickaxe-diggable blocks much faster than a vanilla pickaxe, has 4096 durability, and supports pickaxe enchantments.
 - Craft a **Big Iron Pickaxe** with any three iron pickaxes in a crafting table. Each block you break with it clears a 9×9 plane aligned to the face you mined, using ordinary iron-pickaxe mineable blocks and loot.
 - Both custom pickaxes have illustrated inventory icons: a gold-and-cyan Supermine and a large iron Big Iron Pickaxe.
-- Craft the **Obsidian Spear** by stacking two obsidian above one stick. It is configured to deal 1,000 damage and has no durability component, so it never wears out.
+- Craft the **Obsidian Spear** by stacking two obsidian above one stick. Its hit script deals 1,000 damage and it has no durability component, so it never wears out. Hitting a mob or using the spear triggers its lunge, with a two-second cooldown.
 - The Obsidian Spear has its own inventory icon and a 3D obsidian model when held.
 - Use the spear to lunge forward with a very strong, capped impulse; it has a two-second cooldown.
 - Spear hits apply ten harmful status effects to mobs for 30 seconds; players are not affected by the effect script.

@@ -39,6 +39,7 @@ const callbacks = { hit: [], use: [] };
 const intervals = [];
 const effects = [];
 const playerDamage = [];
+const targetDamage = [];
 const lunges = [];
 const spawnedProjectiles = [];
 const explosions = [];
@@ -64,6 +65,7 @@ const player = {
 const target = {
   typeId: "minecraft:zombie",
   getComponent: type => type === "minecraft:health" ? {} : undefined,
+  applyDamage(amount) { targetDamage.push(amount); },
   addEffect(effect, duration, options) { effects.push({ effect, duration, amplifier: options.amplifier }); },
 };
 const bossEntity = {
@@ -115,32 +117,37 @@ const source = fs.readFileSync(`${behaviorPack}/scripts/main.js`, "utf8").replac
 vm.runInContext(source, context);
 
 for (const callback of callbacks.hit) callback({ damagingEntity: player, hitEntity: target });
+assert.deepEqual(targetDamage, [1000], "spear hit directly applies 1,000 damage");
 assert.equal(effects.length, 10, "spear applies all ten harmful status effects to a mob");
 assert.ok(effects.every(effect => effect.duration === 600));
+assert.equal(lunges.length, 1, "hitting with the spear triggers the lunge");
 
 for (const callback of callbacks.hit) callback({ damagingEntity: player, hitEntity: player });
 assert.equal(effects.length, 10, "spear effects do not apply to players");
+assert.deepEqual(playerDamage, [1000], "spear damage applies to players as well");
+assert.equal(lunges.length, 1, "hit-triggered lunge observes the shared cooldown");
 
 for (const callback of callbacks.use) callback({ source: player, itemStack: { typeId: "minecraft:stick" } });
-assert.equal(lunges.length, 0, "other items do not activate the spear lunge");
-for (const callback of callbacks.use) callback({
-  source: player,
-  itemStack: { typeId: "supermine_3000:obsidian_spear" },
-});
-assert.equal(lunges.length, 1, "using the Obsidian Spear launches the player");
-assert.equal(Math.hypot(lunges[0].x, lunges[0].z), 2.8, "forward lunge has a bounded horizontal impulse");
-assert.equal(lunges[0].y, 1.1, "lunge has a bounded upward boost");
-for (const callback of callbacks.use) callback({
-  source: player,
-  itemStack: { typeId: "supermine_3000:obsidian_spear" },
-});
-assert.equal(lunges.length, 1, "lunge cooldown prevents repeated launch impulses");
+assert.equal(lunges.length, 1, "other items do not activate the spear lunge");
 context.system.currentTick = 41;
 for (const callback of callbacks.use) callback({
   source: player,
   itemStack: { typeId: "supermine_3000:obsidian_spear" },
 });
-assert.equal(lunges.length, 2, "lunge becomes available after its cooldown");
+assert.equal(lunges.length, 2, "using the Obsidian Spear launches the player");
+assert.equal(Math.hypot(lunges[1].x, lunges[1].z), 2.8, "forward lunge has a bounded horizontal impulse");
+assert.equal(lunges[1].y, 1.1, "lunge has a bounded upward boost");
+for (const callback of callbacks.use) callback({
+  source: player,
+  itemStack: { typeId: "supermine_3000:obsidian_spear" },
+});
+assert.equal(lunges.length, 2, "lunge cooldown prevents repeated launch impulses");
+context.system.currentTick = 81;
+for (const callback of callbacks.use) callback({
+  source: player,
+  itemStack: { typeId: "supermine_3000:obsidian_spear" },
+});
+assert.equal(lunges.length, 3, "lunge becomes available after its cooldown");
 
 const attackInterval = intervals.find(interval => interval.ticks === 40);
 assert.ok(attackInterval, "boss attack cycle runs every two seconds");
