@@ -5,6 +5,9 @@ const vm = require("node:vm");
 const behaviorPack = "behavior_packs/auto_miner_3000_bp";
 const resourcePack = "resource_packs/auto_miner_3000_rp";
 const minerId = "auto_miner_3000:auto_miner";
+const integratedBehaviorPack = "behavior_packs/supermine_3000_bp";
+const integratedResourcePack = "resource_packs/supermine_3000_rp";
+const integratedMinerId = "supermine_3000:auto_miner";
 const recipe = JSON.parse(fs.readFileSync(`${behaviorPack}/recipes/auto_miner.json`))["minecraft:recipe_shaped"];
 const entity = JSON.parse(fs.readFileSync(`${behaviorPack}/entities/auto_miner.json`))["minecraft:entity"];
 const item = JSON.parse(fs.readFileSync(`${behaviorPack}/items/auto_miner.json`))["minecraft:item"];
@@ -89,14 +92,14 @@ class Container {
   }
 }
 
-function setup(initialBlocks = {}) {
+function setup(initialBlocks = {}, scriptPath = `${behaviorPack}/scripts/main.js`, activeMinerId = minerId) {
   const blocks = new Map(Object.entries(initialBlocks));
   const minerInventory = new Container(30);
   const playerInventory = new Container(36);
   const ui = { fields: [], slotOptions: [], formValues: ["", 0], canceled: false };
   const miner = {
     id: "miner-1",
-    typeId: minerId,
+    typeId: activeMinerId,
     isValid: true,
     location: { x: 0.5, y: 1, z: 0.5 },
     dimension: undefined,
@@ -157,7 +160,7 @@ function setup(initialBlocks = {}) {
       getDimension: id => id === "overworld" ? dimension : { getEntities: () => [] },
     },
   });
-  const script = fs.readFileSync(`${behaviorPack}/scripts/main.js`, "utf8").replace(/^import .*;\r?\n/gm, "");
+  const script = fs.readFileSync(scriptPath, "utf8").replace(/^import .*;\r?\n/gm, "");
   vm.runInContext(script, context);
 
   return {
@@ -234,10 +237,54 @@ async function verifyNavigationCommands() {
   assert.equal(vertical.blocks.get("0,2,0"), "minecraft:air", "vertical routes clear a 3x3 cross-section");
 }
 
+async function verifyIntegratedMiner() {
+  const item = JSON.parse(fs.readFileSync(`${integratedBehaviorPack}/items/auto_miner.json`))["minecraft:item"];
+  const entity = JSON.parse(fs.readFileSync(`${integratedBehaviorPack}/entities/auto_miner.json`))["minecraft:entity"];
+  const recipe = JSON.parse(fs.readFileSync(`${integratedBehaviorPack}/recipes/auto_miner.json`))["minecraft:recipe_shaped"];
+  const client = JSON.parse(fs.readFileSync(`${integratedResourcePack}/entity/auto_miner.entity.json`))["minecraft:client_entity"];
+  const resourceManifest = JSON.parse(fs.readFileSync(`${integratedResourcePack}/manifest.json`));
+  const integratedManifest = JSON.parse(fs.readFileSync(`${integratedBehaviorPack}/manifest.json`));
+  const integratedAtlas = JSON.parse(fs.readFileSync(`${integratedResourcePack}/textures/item_texture.json`));
+  const integratedMain = fs.readFileSync(`${integratedBehaviorPack}/scripts/main.js`, "utf8");
+  const integratedGeometry = JSON.parse(fs.readFileSync(`${integratedResourcePack}/models/entity/auto_miner.geo.json`))["minecraft:geometry"][0];
+
+  assert.equal(item.description.identifier, integratedMinerId);
+  assert.equal(item.components["minecraft:entity_placer"].entity, integratedMinerId);
+  assert.equal(entity.description.identifier, integratedMinerId);
+  assert.equal(entity.components["minecraft:inventory"].inventory_size, 30);
+  assert.equal(recipe.result.item, integratedMinerId);
+  assert.equal(client.description.identifier, integratedMinerId);
+  assert.equal(client.description.geometry.default, integratedGeometry.description.identifier);
+  assert.ok(fs.existsSync(`${integratedResourcePack}/${client.description.textures.default}.png`));
+  assert.ok(fs.existsSync(`${integratedResourcePack}/${integratedAtlas.texture_data.supermine_3000_auto_miner.textures}.png`));
+  assert.ok(fs.existsSync(`${integratedBehaviorPack}/${entity.components["minecraft:loot"].table}`));
+  assert.ok(fs.existsSync(`${integratedBehaviorPack}/functions/auto_miner_3000_kit.mcfunction`));
+  assert.ok(integratedMain.includes('import "./auto_miner.js";'), "A-Super Frenzy Miner 3000 loads the integrated miner runtime");
+  assert.ok(integratedManifest.dependencies.some(dep => dep.module_name === "@minecraft/server-ui"));
+  assert.equal(integratedManifest.dependencies.find(dep => dep.uuid)?.uuid, resourceManifest.header.uuid);
+
+  const state = setup(
+    { "0,1,1": "minecraft:coal_ore" },
+    `${integratedBehaviorPack}/scripts/auto_miner.js`,
+    integratedMinerId,
+  );
+  state.tick();
+  assert.equal(state.miner.location.z, 1.5, "integrated miner advances after clearing a tunnel step");
+  assert.equal(state.minerInventory.getItem(0).typeId, "minecraft:coal");
+  state.ui.formValues = ["west", 0];
+  await state.interact();
+  state.tick();
+  assert.equal(state.miner.location.x, -0.5, "integrated miner route controls work");
+  state.ui.formValues = ["", 1];
+  await state.interact();
+  assert.equal(state.playerInventory.getItem(0).typeId, "minecraft:coal", "integrated miner inventory transfer works");
+}
+
 async function main() {
   verifyMiningAndMovement();
   await verifyInventoryTransfer();
   await verifyNavigationCommands();
+  await verifyIntegratedMiner();
 
   const state = setup({ "0,1,1": "minecraft:coal_ore" });
   for (let slot = 0; slot < 30; slot++) {

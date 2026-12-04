@@ -65,6 +65,9 @@ function setup(blocks) {
         entityHitEntity: {
           subscribe() {},
         },
+        itemUse: {
+          subscribe() {},
+        },
       },
     },
   });

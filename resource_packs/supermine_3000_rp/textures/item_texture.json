@@ -10,6 +10,21 @@
     },
     "supermine_3000_obsidian_spear": {
       "textures": "textures/items/supermine_3000_obsidian_spear"
+    },
+    "supermine_3000_auto_miner": {
+      "textures": "textures/items/supermine_3000_auto_miner"
+    },
+    "supermine_3000_obsidian_helmet": {
+      "textures": "textures/items/supermine_3000_obsidian_helmet"
+    },
+    "supermine_3000_obsidian_chestplate": {
+      "textures": "textures/items/supermine_3000_obsidian_chestplate"
+    },
+    "supermine_3000_obsidian_leggings": {
+      "textures": "textures/items/supermine_3000_obsidian_leggings"
+    },
+    "supermine_3000_obsidian_boots": {
+      "textures": "textures/items/supermine_3000_obsidian_boots"
     }
   }
 }

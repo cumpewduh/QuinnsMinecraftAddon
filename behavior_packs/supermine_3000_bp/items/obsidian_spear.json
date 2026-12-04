@@ -19,6 +19,10 @@
       },
       "minecraft:hand_equipped": true,
       "minecraft:max_stack_size": 1,
+      "minecraft:use_modifiers": {
+        "use_duration": 0.1,
+        "movement_modifier": 1
+      },
       "minecraft:damage": 999,
       "minecraft:enchantable": {
         "slot": "sword",

@@ -1,4 +1,5 @@
 import { system, world } from "@minecraft/server";
+import "./auto_miner.js";
 
 const BIG_IRON_PICKAXE_ID = "supermine_3000:big_iron_pickaxe";
 const OBSIDIAN_SPEAR_ID = "supermine_3000:obsidian_spear";
@@ -20,6 +21,10 @@ const DIMENSION_IDS = ["overworld", "nether", "the_end"];
 const bossAttackIndices = new Map();
 const warnedEffectFailures = new Set();
 const warnedBossFailures = new Set();
+const lungeReadyAt = new Map();
+const LUNGE_COOLDOWN_TICKS = 40;
+const LUNGE_HORIZONTAL_IMPULSE = 2.8;
+const LUNGE_VERTICAL_IMPULSE = 1.1;
 
 function getPlaneAxes(viewDirection) {
   const absolute = {
@@ -108,7 +113,7 @@ world.afterEvents.playerBreakBlock.subscribe(event => {
       mineArea(event.player, center, planeAxes, selectedSlot);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      console.warn(`[Supermine 3000] Big Iron Pickaxe area mining stopped: ${message}`);
+      console.warn(`[A-Super Frenzy Miner 3000] Big Iron Pickaxe area mining stopped: ${message}`);
       event.player.sendMessage("Big Iron Pickaxe area mining stopped before all blocks were cleared. Check the content log.");
     }
   });
@@ -134,10 +139,43 @@ world.afterEvents.entityHitEntity.subscribe(event => {
       target.addEffect(effect, 600, { amplifier, showParticles: true });
     } catch (error) {
       if (!warnedEffectFailures.has(effect)) {
-        console.warn(`[Supermine 3000] Could not apply ${effect} to ${target.typeId}: ${error}`);
+        console.warn(`[A-Super Frenzy Miner 3000] Could not apply ${effect} to ${target.typeId}: ${error}`);
         warnedEffectFailures.add(effect);
       }
     }
+  }
+});
+
+world.afterEvents.itemUse.subscribe(event => {
+  const player = event.source;
+  if (
+    event.itemStack?.typeId !== OBSIDIAN_SPEAR_ID ||
+    player.typeId !== "minecraft:player"
+  ) {
+    return;
+  }
+
+  const now = system.currentTick;
+  if ((lungeReadyAt.get(player.id) ?? 0) > now) {
+    return;
+  }
+
+  const view = player.getViewDirection();
+  const horizontalLength = Math.sqrt(view.x ** 2 + view.z ** 2);
+  if (horizontalLength === 0) {
+    return;
+  }
+
+  try {
+    player.applyImpulse({
+      x: view.x / horizontalLength * LUNGE_HORIZONTAL_IMPULSE,
+      y: LUNGE_VERTICAL_IMPULSE,
+      z: view.z / horizontalLength * LUNGE_HORIZONTAL_IMPULSE,
+    });
+    lungeReadyAt.set(player.id, now + LUNGE_COOLDOWN_TICKS);
+  } catch (error) {
+    console.warn(`[A-Super Frenzy Miner 3000] Obsidian Spear lunge failed: ${error}`);
+    player.sendMessage("The Obsidian Spear lunge failed. Check the content log.");
   }
 });
 
@@ -261,7 +299,7 @@ system.runInterval(() => {
         warnedBossFailures.delete(boss.id);
       } catch (error) {
         if (!warnedBossFailures.has(boss.id)) {
-          console.warn(`[Supermine 3000] Mob Mimic ${boss.id} attack failed: ${error}`);
+          console.warn(`[A-Super Frenzy Miner 3000] Mob Mimic ${boss.id} attack failed: ${error}`);
           warnedBossFailures.add(boss.id);
         }
       }

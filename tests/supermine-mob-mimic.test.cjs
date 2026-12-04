@@ -35,10 +35,11 @@ assert.equal([...boneNames].filter(name => name.startsWith("spider_leg_")).lengt
 assert.ok(summonFunction.includes(`summon ${bossId}`));
 assert.deepEqual(behaviorManifest.dependencies.find(dep => dep.uuid).version, resourceManifest.header.version);
 
-const callbacks = { hit: [] };
+const callbacks = { hit: [], use: [] };
 const intervals = [];
 const effects = [];
 const playerDamage = [];
+const lunges = [];
 const spawnedProjectiles = [];
 const explosions = [];
 let teleportCount = 0;
@@ -48,6 +49,7 @@ const player = {
   dimension: { id: "overworld" },
   location: { x: 2, y: 0, z: 0 },
   selectedSlotIndex: 0,
+  getViewDirection: () => ({ x: 0, y: 0, z: 1 }),
   getComponent(type) {
     if (type === "minecraft:inventory") {
       return { container: { getItem: () => ({ typeId: "supermine_3000:obsidian_spear" }) } };
@@ -56,6 +58,8 @@ const player = {
   },
   addEffect(effect, duration, options) { effects.push({ effect, duration, amplifier: options.amplifier }); },
   applyDamage(amount) { playerDamage.push(amount); },
+  applyImpulse(impulse) { lunges.push(impulse); },
+  sendMessage() {},
 };
 const target = {
   typeId: "minecraft:zombie",
@@ -93,6 +97,7 @@ bossEntity.dimension = dimension;
 const context = vm.createContext({
   console: { warn() {} },
   system: {
+    currentTick: 1,
     run(callback) { callback(); },
     runInterval(callback, ticks) { intervals.push({ callback, ticks }); },
   },
@@ -100,6 +105,7 @@ const context = vm.createContext({
     afterEvents: {
       playerBreakBlock: { subscribe() {} },
       entityHitEntity: { subscribe(callback) { callbacks.hit.push(callback); } },
+      itemUse: { subscribe(callback) { callbacks.use.push(callback); } },
     },
     getAllPlayers: () => [player],
     getDimension: id => id === "overworld" ? dimension : { getEntities: () => [] },
@@ -114,6 +120,27 @@ assert.ok(effects.every(effect => effect.duration === 600));
 
 for (const callback of callbacks.hit) callback({ damagingEntity: player, hitEntity: player });
 assert.equal(effects.length, 10, "spear effects do not apply to players");
+
+for (const callback of callbacks.use) callback({ source: player, itemStack: { typeId: "minecraft:stick" } });
+assert.equal(lunges.length, 0, "other items do not activate the spear lunge");
+for (const callback of callbacks.use) callback({
+  source: player,
+  itemStack: { typeId: "supermine_3000:obsidian_spear" },
+});
+assert.equal(lunges.length, 1, "using the Obsidian Spear launches the player");
+assert.equal(Math.hypot(lunges[0].x, lunges[0].z), 2.8, "forward lunge has a bounded horizontal impulse");
+assert.equal(lunges[0].y, 1.1, "lunge has a bounded upward boost");
+for (const callback of callbacks.use) callback({
+  source: player,
+  itemStack: { typeId: "supermine_3000:obsidian_spear" },
+});
+assert.equal(lunges.length, 1, "lunge cooldown prevents repeated launch impulses");
+context.system.currentTick = 41;
+for (const callback of callbacks.use) callback({
+  source: player,
+  itemStack: { typeId: "supermine_3000:obsidian_spear" },
+});
+assert.equal(lunges.length, 2, "lunge becomes available after its cooldown");
 
 const attackInterval = intervals.find(interval => interval.ticks === 40);
 assert.ok(attackInterval, "boss attack cycle runs every two seconds");
