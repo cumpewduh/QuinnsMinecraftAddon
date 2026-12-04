@@ -63,8 +63,8 @@ New-Item -ItemType Directory -Force -Path $dist | Out-Null
 foreach ($addon in $addons) {
   $behaviorPackName = $addon.BehaviorPackName
   $resourcePackName = $addon.ResourcePackName
-  $behaviorPackSource = Join-Path $projectRoot "behavior_packs\$behaviorPackName"
-  $resourcePackSource = Join-Path $projectRoot "resource_packs\$resourcePackName"
+  $behaviorPackSource = Join-Path (Join-Path $projectRoot "behavior_packs") $behaviorPackName
+  $resourcePackSource = Join-Path (Join-Path $projectRoot "resource_packs") $resourcePackName
   $stagingRoot = Join-Path $dist $addon.StagingName
   $zipPath = Join-Path $dist "$($addon.PackageName).zip"
   $mcaddonPath = Join-Path $dist "$($addon.PackageName).mcaddon"
