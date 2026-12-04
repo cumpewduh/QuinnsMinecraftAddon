@@ -66,7 +66,7 @@ A standalone behavior/resource pack that adds shaped crafting recipes for:
 - Trident: three quartz across the top row, blue dye in the center, and a stick in the bottom-center slot.
 - Elytra: redstone dust in the center and sand in the bottom-center slot.
 
-### A-Super Frenzy Miner 3000 (v2.5.3)
+### A-Super Frenzy Miner 3000 (v2.5.4)
 
 Activate **A-Super Frenzy Miner 3000 Resources** and **A-Super Frenzy Miner 3000** in a Bedrock 1.21.60+ world.
 
@@ -74,7 +74,7 @@ Activate **A-Super Frenzy Miner 3000 Resources** and **A-Super Frenzy Miner 3000
 - Its pickaxe tool breaks stone and pickaxe-diggable blocks much faster than a vanilla pickaxe, has 4096 durability, and supports pickaxe enchantments.
 - Craft a **Big Iron Pickaxe** with any three iron pickaxes in a crafting table. Each block you break with it clears a 9×9 plane aligned to the face you mined, using ordinary iron-pickaxe mineable blocks and loot.
 - Both custom pickaxes have illustrated inventory icons: a gold-and-cyan Supermine and a large iron Big Iron Pickaxe.
-- Craft the **Obsidian Spear** by stacking two obsidian above one stick. It deals 999 bonus damage (1,000 total with normal player base attack damage) and has no durability component, so it never wears out.
+- Craft the **Obsidian Spear** by stacking two obsidian above one stick. It is configured to deal 1,000 damage and has no durability component, so it never wears out.
 - The Obsidian Spear has its own inventory icon and a 3D obsidian model when held.
 - Use the spear to lunge forward with a very strong, capped impulse; it has a two-second cooldown.
 - Spear hits apply ten harmful status effects to mobs for 30 seconds; players are not affected by the effect script.
@@ -82,6 +82,7 @@ Activate **A-Super Frenzy Miner 3000 Resources** and **A-Super Frenzy Miner 3000
 - The **Auto Miner** is also included: craft it with redstone in the top-center, an iron pickaxe in the middle-center, iron blocks on either side, and three obsidian along the bottom row.
 - Place the Auto Miner to dig a 3×3 tunnel each second, collect ores in its 30-slot inventory, and pause at full inventory or unbreakable/container blocks. Interact with it to open the inventory and enter coordinates, a cardinal direction, or `stop` in its route field.
 - Run `/function supermine_3000_kit` with cheats enabled to get the tools, Auto Miner, and full Obsidian Armor set.
+- To get an item directly with cheats, use `/give @s supermine_3000:obsidian_spear`, `/give @s supermine_3000:obsidian_helmet`, `/give @s supermine_3000:obsidian_chestplate`, `/give @s supermine_3000:obsidian_leggings`, or `/give @s supermine_3000:obsidian_boots`.
 - The original **Super Duper Autominer3000** add-on remains available as a separate pack.
 - Run `/function summon_mob_mimic` with cheats enabled to summon the 100,000-HP Mob Mimic. Its visible mash-up has creeper, skeleton, zombie, and wither heads, spider legs, Warden horns, Blaze rods, and cycles through melee, arrows, terrain-safe explosions, teleporting, fireballs, and a sonic attack.
 - Download **a-super-frenzy-miner-3000-addon** from GitHub Actions, extract the ZIP, and open `a-super-frenzy-miner-3000.mcaddon`. Separate BP/RP imports are included.

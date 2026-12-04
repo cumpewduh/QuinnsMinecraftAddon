@@ -23,7 +23,7 @@
         "use_duration": 0.1,
         "movement_modifier": 1
       },
-      "minecraft:damage": 999,
+      "minecraft:damage": 1000,
       "minecraft:enchantable": {
         "slot": "sword",
         "value": 10
